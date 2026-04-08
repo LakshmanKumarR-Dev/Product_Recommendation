@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recommenda — Product Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">R</span>
+        <span class="logo-text">ecommenda</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active" data-page="home">Discover</a>
+        <a href="#" class="nav-link" data-page="products">Products</a>
+        <a href="#" class="nav-link" data-page="admin">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input type="text" id="globalSearch" placeholder="Search products…" class="search-input" />
+          <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <main id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">AI-Powered Intelligence</p>
+        <h1 class="hero-title">Find exactly<br/><em>what you love</em></h1>
+        <p class="hero-sub">Tell us your preferences and we'll surface products curated just for you.</p>
+        <div class="pref-form">
+          <select id="categoryPref" class="pref-select">
+            <option value="">Select a category…</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Books">Books</option>
+            <option value="Sports">Sports</option>
+            <option value="Home">Home & Living</option>
+            <option value="Beauty">Beauty</option>
+          </select>
+          <select id="budgetPref" class="pref-select">
+            <option value="">Budget range…</option>
+            <option value="low">Under ₹500</option>
+            <option value="mid">₹500 – ₹2000</option>
+            <option value="high">₹2000+</option>
+          </select>
+          <button class="btn-primary" id="getRecommendations">
+            <span>Get Recommendations</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card card-1"><span>⭐ 4.9</span><p>Noise XB 500 Pro</p></div>
+        <div class="floating-card card-2"><span>🔥 Trending</span><p>Levi's Slim Fit</p></div>
+        <div class="floating-card card-3"><span>💡 Top Pick</span><p>Atomic Habits</p></div>
+      </div>
+    </section>
+
+    <!-- Recommendations Output -->
+    <section class="section" id="recoSection" style="display:none">
+      <div class="section-header">
+        <h2 class="section-title">Your Recommendations</h2>
+        <p class="section-sub" id="recoSubtitle">Curated for you</p>
+      </div>
+      <div class="products-grid" id="recoGrid"></div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Featured Today</h2>
+        <a href="#" class="see-all" data-page="products">View all →</a>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- Categories strip -->
+    <section class="categories-strip">
+      <h3 class="strip-title">Browse by Category</h3>
+      <div class="cats-row">
+        <div class="cat-pill" data-cat="Electronics">📱 Electronics</div>
+        <div class="cat-pill" data-cat="Fashion">👗 Fashion</div>
+        <div class="cat-pill" data-cat="Books">📚 Books</div>
+        <div class="cat-pill" data-cat="Sports">🏋️ Sports</div>
+        <div class="cat-pill" data-cat="Home">🏠 Home</div>
+        <div class="cat-pill" data-cat="Beauty">💄 Beauty</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCTS PAGE -->
+  <main id="page-products" class="page">
+    <div class="page-container">
+      <aside class="filters-panel">
+        <h3 class="filter-title">Filters</h3>
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select id="filterCategory" class="filter-select">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Books">Books</option>
+            <option value="Sports">Sports</option>
+            <option value="Home">Home & Living</option>
+            <option value="Beauty">Beauty</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Price Range</label>
+          <div class="price-inputs">
+            <input type="number" id="minPrice" placeholder="Min ₹" class="price-input"/>
+            <span>—</span>
+            <input type="number" id="maxPrice" placeholder="Max ₹" class="price-input"/>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Min Rating</label>
+          <div class="rating-row">
+            <input type="range" id="minRating" min="0" max="5" step="0.5" value="0" class="range-input"/>
+            <span id="ratingVal" class="range-label">0+</span>
+          </div>
+        </div>
+        <button class="btn-filter" id="applyFilters">Apply Filters</button>
+        <button class="btn-reset" id="resetFilters">Reset</button>
+      </aside>
+      <div class="products-main">
+        <div class="products-toolbar">
+          <p class="result-count" id="resultCount">Loading…</p>
+          <select id="sortBy" class="sort-select">
+            <option value="name">Sort: Name</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Rating</option>
+          </select>
+        </div>
+        <div class="products-grid" id="allProductsGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADMIN PAGE -->
+  <main id="page-admin" class="page">
+    <div class="admin-wrap">
+      <div class="admin-sidebar">
+        <h3 class="admin-nav-title">Admin Panel</h3>
+        <ul class="admin-nav">
+          <li class="admin-nav-item active" data-tab="add">➕ Add Product</li>
+          <li class="admin-nav-item" data-tab="manage">📦 Manage Products</li>
+          <li class="admin-nav-item" data-tab="stats">📊 Statistics</li>
+        </ul>
+      </div>
+      <div class="admin-content">
+
+        <!-- Add Product Tab -->
+        <div class="admin-tab active" id="tab-add">
+          <h2 class="admin-page-title">Add New Product</h2>
+          <div class="form-card">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Product Name *</label>
+                <input type="text" id="pName" class="form-input" placeholder="e.g. Sony WH-1000XM5"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select id="pCategory" class="form-input">
+                  <option value="">Select…</option>
+                  <option>Electronics</option>
+                  <option>Fashion</option>
+                  <option>Books</option>
+                  <option>Sports</option>
+                  <option>Home</option>
+                  <option>Beauty</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Price (₹) *</label>
+                <input type="number" id="pPrice" class="form-input" placeholder="0.00" step="0.01"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rating (0–5)</label>
+                <input type="number" id="pRating" class="form-input" placeholder="4.5" step="0.1" min="0" max="5"/>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Description</label>
+              <textarea id="pDesc" class="form-input form-textarea" placeholder="Enter product description…"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Image URL</label>
+              <input type="text" id="pImage" class="form-input" placeholder="https://…"/>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" id="addProductBtn">Add Product</button>
+            </div>
+            <div id="addMsg" class="form-msg"></div>
+          </div>
+        </div>
+
+        <!-- Manage Products Tab -->
+        <div class="admin-tab" id="tab-manage">
+          <h2 class="admin-page-title">Manage Products</h2>
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminTable">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Rating</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="admin-tab" id="tab-stats">
+          <h2 class="admin-page-title">Statistics</h2>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
